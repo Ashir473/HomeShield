@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeShield</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d2939;--line:#e4e7ec;--accent:#1f3a5f;--risk:#b42318;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1724;--card:#182230;--text:#f2f4f7;--line:#344054;--accent:#9ec5fe;--risk:#fda29b;color-scheme:dark}}
+body{margin:0 auto;max-width:800px;padding:20px;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+h1,h2{color:var(--accent)}
+.btn{display:inline-block;padding:12px 20px;border:0;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:bold;text-decoration:none;cursor:pointer;font-size:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.risk{color:var(--risk);font-weight:bold}
+</style>
+</head>
+<body>
+<h1>HomeShield</h1>
+<p>See the devices on your own network and find risky open ports.</p>
+<a class="btn" href="https://github.com/Ashir473/HomeShield/raw/main/HomeShield-Windows.zip">Download for Windows</a>
+
+<h2>How to use</h2>
+<ol>
+<li>Download the zip and choose <b>Extract All</b>.</li>
+<li>Open the folder and double-click <b>HomeShield.exe</b>.</li>
+<li>Click <b>Scan now</b> in the dashboard.</li>
+</ol>
+<p>Only scan your own network, or one you have permission to scan.</p>
+
+<h2>Demo (sample data, not a real scan)</h2>
+<button class="btn" id="demo">Show sample result</button>
+<div id="out" aria-live="polite"></div>
+
+<script>
+const sample = [
+  ["Router / hotspot", "192.168.1.1", "80, 443", ""],
+  ["Sample laptop", "192.168.1.10", "445", "Risky: SMB port is open"],
+  ["Sample phone", "192.168.1.11", "none", ""]
+];
+document.getElementById("demo").onclick = () => {
+  document.getElementById("out").innerHTML = sample.map(([name, ip, ports, risk]) =>
+    `<div class="card"><b>${name}</b><br>IP: ${ip}<br>Open ports: ${ports}<br><span class="risk">${risk}</span></div>`).join("");
+};
+</script>
+</body>
+</html>
